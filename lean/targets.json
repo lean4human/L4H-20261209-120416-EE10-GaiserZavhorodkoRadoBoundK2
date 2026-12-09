@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-120416-EE10-GaiserZavhorodkoRadoBoundK2",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is there an integer $\\ell_0\\ge 2$ such that for every integer $\\ell\\ge\\ell_0$ one has $f(\\mathcal L_2,\\mathcal U_\\ell)\\le 3\\ell$?\n\nEquivalently, for every such $\\ell$, every red-blue colouring of $\\{1,\\ldots,3\\ell\\}$ contains a red solution of $a+b=c$ or a blue solution of\n$$\n\\sum_{i=1}^{\\ell}\\frac{1}{u_i}=\\frac{1}{v}.\n$$",
+          "title": "The eventual off-diagonal Rado bound for k = 2 (Gaiser–Zavhorodko, Open Problem 5.1)",
+          "value": "The proposed bound improves the paper's eventual upper bound from $4\\ell$ to $3\\ell$ in the two-summand case. The eventual quantifier matters because Table 4 gives $f(\\mathcal L_2,\\mathcal U_5)=20>15$."
+        },
+        "zh": {
+          "statement": "是否存在整数 $\\ell_0\\ge 2$，使得对每个整数 $\\ell\\ge\\ell_0$ 都有 $f(\\mathcal L_2,\\mathcal U_\\ell)\\le 3\\ell$？\n\n等价地，对每个这样的 $\\ell$，$\\{1,\\ldots,3\\ell\\}$ 的任意红蓝染色都含有 $a+b=c$ 的红色解，或含有下式的蓝色解\n$$\n\\sum_{i=1}^{\\ell}\\frac{1}{u_i}=\\frac{1}{v}.\n$$",
+          "title": "k = 2 时非对角拉多数的最终上界（Gaiser–Zavhorodko 开放问题 5.1）",
+          "value": "在加法方程有两个加数时，此上界将论文对充分大的 $\\ell$ 给出的 $4\\ell$ 改进为 $3\\ell$。表 4 给出 $f(\\mathcal L_2,\\mathcal U_5)=20>15$，说明上界中的充分大条件有实质作用。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Collier Gaiser",
+          "Mykyta Zavhorodko"
+        ],
+        "locator": "arXiv:2612.02949v1. Section 5, PDF p. 16, Open Problem 5.1, specialized to $k=2$. 第 5 节，PDF 第 16 页，开放问题 5.1 的 $k=2$ 情形。",
+        "path": "README.md",
+        "prior_credit": "Gaiser and Zavhorodko establish existence in Theorem 2.6 and the eventual upper bound $4\\ell$ for $k=2$ in Corollary 4.3. TrureTuring proves the $k=2$ assertion with cutoff 98 in GaiserZavhorodko.result at commit 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+        "revision": "ee96f3ab5c016320c73289408ca04e75724547fe",
+        "sha256": "b4e8087b33683b082083bf01d21aaf17704494721c57a36e0eae551e594607d2"
+      },
+      "state": "preparing",
+      "target_digest": "d9285901a1659a340ea88fed7962a69d8bdb2ff0d811b457394cf051b563ce7c"
+    }
+  }
 }
