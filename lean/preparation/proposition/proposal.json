@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $k\\ge 2$, is there an integer $\\ell_0\\ge 2$, which may depend on $k$, such that $f(\\mathcal L_k,\\mathcal U_\\ell)\\le (k+1)\\ell$ for every integer $\\ell\\ge\\ell_0$?",
+      "id": "fixed-additive-arity",
+      "lean_fragment": "∀ k : ℕ, 2 ≤ k →\n    ∃ cutoff : ℕ, 2 ≤ cutoff ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $k\\ge 2$, is there an integer $\\ell_0\\ge 2$, which may depend on $k$, such that $f(\\mathcal L_k,\\mathcal U_\\ell)\\le (k+1)\\ell$ for every integer $\\ell\\ge\\ell_0$?",
+      "id": "eventual-threshold",
+      "lean_fragment": "∃ cutoff : ℕ, 2 ≤ cutoff ∧\n      ∀ ℓ : ℕ, cutoff ≤ ℓ → ∀ colour : ℕ → Bool,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The number $f(\\mathcal L_k,\\mathcal U_\\ell)$ is the least positive integer $n$ such that every red-blue colouring of $\\{1,\\ldots,n\\}$ has a red solution of $\\mathcal L_k$ or a blue solution of $\\mathcal U_\\ell$. Theorem 2.6 establishes its existence.",
+      "id": "least-forcing-endpoint",
+      "lean_fragment": "∀ ℓ : ℕ, cutoff ≤ ℓ → ∀ colour : ℕ → Bool,\n        let endpoint : ℕ := (k + 1) * ℓ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, for each such $\\ell$, every red-blue colouring of $\\{1,\\ldots,(k+1)\\ell\\}$ must contain a red solution of the first equation below or a blue solution of the second equation.",
+      "id": "colouring-and-alternatives",
+      "lean_fragment": "∀ ℓ : ℕ, cutoff ≤ ℓ → ∀ colour : ℕ → Bool,\n        let endpoint : ℕ := (k + 1) * ℓ\n        (∃ red : List ℕ,\n          red.length = k ∧\n          (∀ x ∈ red, 0 < x ∧ x ≤ endpoint ∧ colour x = true) ∧\n          0 < red.sum ∧ red.sum ≤ endpoint ∧ colour red.sum = true) ∨\n        (∃ v : ℕ,\n          (0 < v ∧ v ≤ endpoint ∧ colour v = false) ∧\n          ∃ blue : List ℕ,\n            blue.length = ℓ ∧\n            (∀ d ∈ blue, 0 < d ∧ d ≤ endpoint ∧ colour d = false) ∧\n            (blue.map (fun d : ℕ => (1 : ℚ) / (d : ℚ))).sum = (1 : ℚ) / (v : ℚ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, for each such $\\ell$, every red-blue colouring of $\\{1,\\ldots,(k+1)\\ell\\}$ must contain a red solution of the first equation below or a blue solution of the second equation.\n\n$$\n\\sum_{i=1}^{k} a_i=b\n\\qquad\\qquad\n\\sum_{j=1}^{\\ell}\\frac{1}{u_j}=\\frac{1}{v}.\n$$",
+      "id": "red-additive-solution",
+      "lean_fragment": "(∃ red : List ℕ,\n          red.length = k ∧\n          (∀ x ∈ red, 0 < x ∧ x ≤ endpoint ∧ colour x = true) ∧\n          0 < red.sum ∧ red.sum ≤ endpoint ∧ colour red.sum = true)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\sum_{i=1}^{k} a_i=b\n\\qquad\\qquad\n\\sum_{j=1}^{\\ell}\\frac{1}{u_j}=\\frac{1}{v}.\n$$",
+      "id": "blue-unit-fraction-solution",
+      "lean_fragment": "(∃ v : ℕ,\n          (0 < v ∧ v ≤ endpoint ∧ colour v = false) ∧\n          ∃ blue : List ℕ,\n            blue.length = ℓ ∧\n            (∀ d ∈ blue, 0 < d ∧ d ≤ endpoint ∧ colour d = false) ∧\n            (blue.map (fun d : ℕ => (1 : ℚ) / (d : ℚ))).sum = (1 : ℚ) / (v : ℚ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For positive integers $k,\\ell\\ge 2$, let $\\mathcal L_k$ be the first equation and $\\mathcal U_\\ell$ the second. Each variable in a solution, including the right-hand entry, lies in the coloured interval and has the required colour. Values may repeat. The additive equation is over the positive integers and the reciprocal equation is an equality in the rationals.",
+      "id": "domains-and-repetition",
+      "lean_fragment": "(∃ red : List ℕ,\n          red.length = k ∧\n          (∀ x ∈ red, 0 < x ∧ x ≤ endpoint ∧ colour x = true) ∧\n          0 < red.sum ∧ red.sum ≤ endpoint ∧ colour red.sum = true) ∨\n        (∃ v : ℕ,\n          (0 < v ∧ v ≤ endpoint ∧ colour v = false) ∧\n          ∃ blue : List ℕ,\n            blue.length = ℓ ∧\n            (∀ d ∈ blue, 0 < d ∧ d ≤ endpoint ∧ colour d = false) ∧\n            (blue.map (fun d : ℕ => (1 : ℚ) / (d : ℚ))).sum = (1 : ℚ) / (v : ℚ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4e3fecbf35a0a13ad3268a56a740a2056055e802",
+  "reading": {
+    "en": {
+      "contribution": "The statement expresses the bound as a forcing property for every colouring of a finite positive interval. It permits a different threshold for each fixed additive arity.",
+      "credit": "Collier Gaiser and Mykyta Zavhorodko proposed the question and established existence and earlier bounds. The registered Trureturing result covers the two-addend case from reciprocal length ninety-eight.",
+      "motivation": "The authors ask whether the eventual upper-bound coefficient can be one more than the additive arity for every fixed arity at least two. The value for two addends and five reciprocal terms illustrates the eventual restriction.",
+      "statement": "For every integer $k\\ge 2$, is there an integer $\\ell_0\\ge 2$, which may depend on $k$, such that $f(\\mathcal L_k,\\mathcal U_\\ell)\\le (k+1)\\ell$ for every integer $\\ell\\ge\\ell_0$?\n\nEquivalently, for each such $\\ell$, every red-blue colouring of $\\{1,\\ldots,(k+1)\\ell\\}$ must contain a red solution of the first equation below or a blue solution of the second equation.\n\n$$\n\\sum_{i=1}^{k} a_i=b\n\\qquad\\qquad\n\\sum_{j=1}^{\\ell}\\frac{1}{u_j}=\\frac{1}{v}.\n$$",
+      "title": "The eventual linear upper bound for off-diagonal Rado numbers (Gaiser–Zavhorodko, Open Problem 5.1)"
+    },
+    "zh": {
+      "contribution": "形式化将拟议的上界写成对指定有限正整数区间的每种染色都成立的强制性质。阈值可随固定的加法元数变化，结论覆盖达到阈值的每个倒数项数。",
+      "credit": "Collier Gaiser 与 Mykyta Zavhorodko 提出原问，并在预印本中证明最小强制端点的存在性及先前上界。已登记的 Trureturing 定理覆盖倒数项数至少为九十八的双加数情形。",
+      "motivation": "原作者询问，每个固定且至少为二的加法元数，能否取加法元数加一作为充分大长度下的上界系数。两个加数和五个倒数项时的已知值说明充分大条件有实质作用。",
+      "statement": "对每个整数 $k\\ge 2$，是否存在可依赖于 $k$ 的整数阈值 $\\ell_0\\ge 2$，使得对每个整数 $\\ell\\ge\\ell_0$ 都有 $f(\\mathcal L_k,\\mathcal U_\\ell)\\le(k+1)\\ell$？\n\n等价地，对每个这样的 $\\ell$，$\\{1,\\ldots,(k+1)\\ell\\}$ 的任意红蓝染色都含有下列第一个方程的红色解，或第二个方程的蓝色解。\n\n$$\n\\sum_{i=1}^{k} a_i=b\n\\qquad\\qquad\n\\sum_{j=1}^{\\ell}\\frac{1}{u_j}=\\frac{1}{v}.\n$$",
+      "title": "非对角拉多数的最终线性上界（Gaiser–Zavhorodko 开放问题 5.1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-120416-EE10-GaiserZavhorodkoRadoBoundK2",
+  "review_scope": {
+    "boundary_cases": "The threshold and both interval endpoints are inclusive. Repeated entries are permitted and the right-hand entries carry the required colour.",
+    "correspondence": {
+      "conclusion": "At the specified positive endpoint, each red-blue colouring has a red additive solution or a blue unit-fraction solution.",
+      "correspondence": "Monotonic forcing in the endpoint and minimality of the Rado number identify the bound with the interval property.",
+      "definitions": "The least positive forcing endpoint refers to red additive solutions or blue unit-fraction solutions on the initial interval.",
+      "hypotheses": "The additive arity is at least two, the cutoff depends at most on that arity, and the reciprocal length is at least the cutoff.",
+      "reviewer": "site-review-EkZ8hiBOuAKANI2r06F-WqTBaXryNE0HhDnpiIC47Is",
+      "scope": "The target covers Open Problem 5.1 in full. The two-addend declaration applies to one case. Page sixteen separately poses the exact-value question as Open Problem 5.2.",
+      "source_statement": "Open Problem 5.1 on page sixteen of the original preprint asks for the eventual linear bound for each fixed positive additive arity other than one."
+    },
+    "dependencies": "The equivalence uses the source definitions, existence from Theorem 2.6 and monotonicity of forcing as the endpoint grows.",
+    "domains": "Every interval entry is a positive integer. The two equation arities are at least two, and the reciprocal equality is rational.",
+    "nonvacuity": "For every allowed arity and finite cutoff there are eligible lengths. Every interval colouring extends to a total Boolean function.",
+    "preparer": "site-publication-4e3fecbf35a0a13ad3268a56a740a2056055e802",
+    "reviewer": "site-review-EkZ8hiBOuAKANI2r06F-WqTBaXryNE0HhDnpiIC47Is",
+    "source_sha256": "35bb1825dc1e82ed6d2107f58bd7ffe21d28a6b294f19475441e9fb1c880cccb",
+    "target_digest": "3ef7ecb4d2295137a3ebf61aa662dc62629f2d37247c0bd3445f23487ffdcde3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Collier Gaiser",
+      "Mykyta Zavhorodko"
+    ],
+    "locator": "arXiv:2612.02949v1, Section 5, PDF page 16, Open Problem 5.1. 预印本第一版第 5 节，PDF 第 16 页，开放问题 5.1。",
+    "path": "README.md",
+    "prior_credit": "Gaiser and Zavhorodko establish existence in Theorem 2.6. Corollary 4.3 gives eventual coefficients four and nine for two and three additive summands. Theorem 4.4 gives an eventual coefficient of three times the additive arity for arities at least four. The registered Trureturing theorem covers two summands from reciprocal length ninety-eight.",
+    "revision": "4e3fecbf35a0a13ad3268a56a740a2056055e802",
+    "sha256": "35bb1825dc1e82ed6d2107f58bd7ffe21d28a6b294f19475441e9fb1c880cccb"
+  },
+  "source_digest": "35bb1825dc1e82ed6d2107f58bd7ffe21d28a6b294f19475441e9fb1c880cccb",
+  "sources": {
+    "README.md": {
+      "sha256": "35bb1825dc1e82ed6d2107f58bd7ffe21d28a6b294f19475441e9fb1c880cccb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Rat.Lemmas\nimport Mathlib.Algebra.BigOperators.Group.List.Basic\n\n/-- Gaiser–Zavhorodko, Open Problem 5.1 for every fixed additive arity at least two.\nThe colouring is read on the positive interval up to `(k + 1) * ℓ`, with true for red. -/\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 2 ≤ k →\n    ∃ cutoff : ℕ, 2 ≤ cutoff ∧\n      ∀ ℓ : ℕ, cutoff ≤ ℓ → ∀ colour : ℕ → Bool,\n        let endpoint : ℕ := (k + 1) * ℓ\n        (∃ red : List ℕ,\n          red.length = k ∧\n          (∀ x ∈ red, 0 < x ∧ x ≤ endpoint ∧ colour x = true) ∧\n          0 < red.sum ∧ red.sum ≤ endpoint ∧ colour red.sum = true) ∨\n        (∃ v : ℕ,\n          (0 < v ∧ v ≤ endpoint ∧ colour v = false) ∧\n          ∃ blue : List ℕ,\n            blue.length = ℓ ∧\n            (∀ d ∈ blue, 0 < d ∧ d ≤ endpoint ∧ colour d = false) ∧\n            (blue.map (fun d : ℕ => (1 : ℚ) / (d : ℚ))).sum = (1 : ℚ) / (v : ℚ))\n",
+    "state": "preparing",
+    "target_digest": "3ef7ecb4d2295137a3ebf61aa662dc62629f2d37247c0bd3445f23487ffdcde3"
+  },
+  "target_id": "proposition"
+}

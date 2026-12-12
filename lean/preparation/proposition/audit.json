@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The arity two is covered. Lean excludes zero and one through the explicit lower bound.",
+      "clause": "fixed-additive-arity",
+      "conclusion": "The desired eventual bound applies separately for every admitted additive arity.",
+      "definitions": "The arity counts the left-hand addends and is represented by a natural number in Lean.",
+      "dependencies": "This translation uses the positive-integer convention and quantifier order of the original wording on page sixteen.",
+      "hypotheses": "The implication requires at least two addends, covering the positive integers other than one in the original question.",
+      "nonvacuity": "The arity condition includes two and every subsequent natural number, so it describes an infinite family.",
+      "quantifiers": "The additive arity is universally quantified before the threshold is chosen, so that threshold may vary with the arity.",
+      "scope_and_credit": "Collier Gaiser and Mykyta Zavhorodko ask the general question. The registered Trureturing declaration addresses arity two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A sufficient cutoff can be raised to two if necessary. Equality at the new cutoff is included.",
+      "clause": "eventual-threshold",
+      "conclusion": "For one cutoff chosen at the fixed arity the conclusion holds at every eligible length and for every colouring there.",
+      "definitions": "Holding at all sufficiently large lengths is represented by holding from a natural cutoff onward.",
+      "dependencies": "The cutoff floor respects the arities in the source definitions. The finite example in Table 4 motivates the eventual restriction.",
+      "hypotheses": "The cutoff is at least two, and each reciprocal length used in the conclusion is at least that cutoff.",
+      "nonvacuity": "Every natural cutoff admits its own length and all later ones. Boolean colourings of the interval also exist.",
+      "quantifiers": "The existential cutoff comes after the additive arity and before the length and colouring quantifiers.",
+      "scope_and_credit": "The source asks about eventual forcing. The two-addend result supplies a sufficient cutoff of ninety-eight for its own range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality with the proposed endpoint is allowed and restriction then leaves the entire interval.",
+      "clause": "least-forcing-endpoint",
+      "conclusion": "A least endpoint at most the proposed one gives forcing by restriction. Forcing at the proposed one implies the bound by minimality.",
+      "definitions": "The off-diagonal number is the smallest positive endpoint forcing the stated red-or-blue property.",
+      "dependencies": "The equivalence uses existence and monotonicity because each witness in a shorter segment is admissible in a longer one.",
+      "hypotheses": "The positive coefficient is the additive arity plus one and is multiplied by the reciprocal length.",
+      "nonvacuity": "Theorem 2.6 is cited for existence of the least endpoint. The proposed interval is positive and supports constant colourings.",
+      "quantifiers": "After choosing the arities the forcing condition quantifies over every colouring at the proposed endpoint.",
+      "scope_and_credit": "The numerical bound is the authors’ formulation. Its forcing equivalent is the obligation expressed in Lean.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both interval endpoints are included. Constant colourings are allowed and the disjunction is inclusive.",
+      "clause": "colouring-and-alternatives",
+      "conclusion": "The disjunction requires a red additive solution or a blue reciprocal solution.",
+      "definitions": "A Boolean function restricts to a red-blue colouring. True denotes red and false denotes blue.",
+      "dependencies": "The target uses the colouring only at entries bounded in the interval and assigns the two equation families to different colours.",
+      "hypotheses": "All variables in the branch used, including the right-hand one, have the indicated colour and lie in the positive interval.",
+      "nonvacuity": "Each finite interval colouring extends to the naturals by assigning a fixed colour to points outside the interval.",
+      "quantifiers": "Each colouring may give different witnesses and may satisfy either or both branches.",
+      "scope_and_credit": "The assignment of red to the additive equation and blue to the reciprocal equation follows the off-diagonal definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated values count with multiplicity and the lower arity bound excludes the empty list.",
+      "clause": "red-additive-solution",
+      "conclusion": "Each qualifying list gives the additive equality with its sum on the right. Every red additive solution gives such a list.",
+      "definitions": "The right-hand variable is the natural sum of the list of left-hand entries.",
+      "dependencies": "The source sum is implemented using natural list summation with no distinctness condition.",
+      "hypotheses": "Every addend and the sum are positive, at most the endpoint, and red.",
+      "nonvacuity": "In the all-red colouring the list of ones and its sum lie in the stated interval.",
+      "quantifiers": "The existential list has exactly the fixed number of addends, and the entry condition holds for each list value.",
+      "scope_and_credit": "The first equation comes from the original definitions and applies to every additive arity in Open Problem 5.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every denominator is positive. Repeated denominators contribute according to their multiplicity.",
+      "clause": "blue-unit-fraction-solution",
+      "conclusion": "The exact rational sum of the left-hand unit fractions equals the reciprocal of the right-hand denominator.",
+      "definitions": "Each fraction is one divided by the rational cast of its positive natural denominator.",
+      "dependencies": "Exact rational arithmetic realizes the source reciprocal equation on positive integral denominators.",
+      "hypotheses": "All left-hand denominators and the right-hand denominator are blue and in the same positive interval.",
+      "nonvacuity": "In the all-blue colouring the right-hand denominator can be one and each left-hand denominator can be the reciprocal arity.",
+      "quantifiers": "The right-hand denominator and the left-hand list of exactly the reciprocal arity are existential witnesses for the fixed colouring.",
+      "scope_and_credit": "The second equation and the colour of its right-hand denominator follow the original definitions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is excluded from all entries and both endpoints of the positive interval are eligible.",
+      "clause": "domains-and-repetition",
+      "conclusion": "The use of lists permits repeated values, and summation counts each occurrence in either branch.",
+      "definitions": "The input values lie in the natural numbers and the reciprocal equality takes place in the rationals.",
+      "dependencies": "Natural arithmetic implements the additive equation and exact rational arithmetic implements the reciprocal equation.",
+      "hypotheses": "Each list entry and each right-hand variable has its branch’s colour and satisfies the interval bounds.",
+      "nonvacuity": "Allowed repetitions realize the witnesses for the constant-colour examples without silently requiring distinct entries.",
+      "quantifiers": "Membership conditions apply to every value in each existential list after the arities and colouring are fixed.",
+      "scope_and_credit": "The repeat and domain conventions are those of the authors’ equation families in Section 1.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "82f3086823e7478a0f3fc1424c68af8adab3abdc376e6c4d3b98b319cd0813b8",
+  "repository": "lean4human/L4H-20261209-120416-EE10-GaiserZavhorodkoRadoBoundK2",
+  "reviewer_operation": "site-review-EkZ8hiBOuAKANI2r06F-WqTBaXryNE0HhDnpiIC47Is",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Page sixteen of the original preprint asks for the bound for each fixed additive arity from two onward and all sufficiently large reciprocal lengths. The definitions on pages one and two supply the initial interval of positive integers, the two colours, the ordered equation families, both right-hand entries, and the permission to repeat values. Both frozen languages and Lean cover the full arity range, a cutoff chosen for each arity, the two equations and the same upper endpoint. Theorem 2.6 and monotonicity of forcing identify the least-endpoint inequality with the interval property used in Lean. The registered two-addend theorem is credited for its own range.",
+  "source_digest": "35bb1825dc1e82ed6d2107f58bd7ffe21d28a6b294f19475441e9fb1c880cccb",
+  "target_id": "proposition"
+}
