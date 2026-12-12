@@ -15,13 +15,13 @@
       "reading": {
         "en": {
           "statement": "Is there an integer $\\ell_0\\ge 2$ such that for every integer $\\ell\\ge\\ell_0$ one has $f(\\mathcal L_2,\\mathcal U_\\ell)\\le 3\\ell$?\n\nEquivalently, for every such $\\ell$, every red-blue colouring of $\\{1,\\ldots,3\\ell\\}$ contains a red solution of $a+b=c$ or a blue solution of\n$$\n\\sum_{i=1}^{\\ell}\\frac{1}{u_i}=\\frac{1}{v}.\n$$",
-          "title": "The eventual off-diagonal Rado bound for k = 2 (Gaiser–Zavhorodko, Open Problem 5.1)",
-          "value": "The proposed bound improves the paper's eventual upper bound from $4\\ell$ to $3\\ell$ in the two-summand case. The eventual quantifier matters because Table 4 gives $f(\\mathcal L_2,\\mathcal U_5)=20>15$."
+          "title": "The eventual off-diagonal Rado bound with two red summands (Gaiser–Zavhorodko, Open Problem 5.1)",
+          "value": "With two additive summands, the proposed bound improves the eventual upper bound from four times the reciprocal length to three times that length. Table 4 gives twenty at length five, greater than fifteen, so the eventual restriction matters."
         },
         "zh": {
           "statement": "是否存在整数 $\\ell_0\\ge 2$，使得对每个整数 $\\ell\\ge\\ell_0$ 都有 $f(\\mathcal L_2,\\mathcal U_\\ell)\\le 3\\ell$？\n\n等价地，对每个这样的 $\\ell$，$\\{1,\\ldots,3\\ell\\}$ 的任意红蓝染色都含有 $a+b=c$ 的红色解，或含有下式的蓝色解\n$$\n\\sum_{i=1}^{\\ell}\\frac{1}{u_i}=\\frac{1}{v}.\n$$",
-          "title": "k = 2 时非对角拉多数的最终上界（Gaiser–Zavhorodko 开放问题 5.1）",
-          "value": "在加法方程有两个加数时，此上界将论文对充分大的 $\\ell$ 给出的 $4\\ell$ 改进为 $3\\ell$。表 4 给出 $f(\\mathcal L_2,\\mathcal U_5)=20>15$，说明上界中的充分大条件有实质作用。"
+          "title": "红色方程含两个加数时非对角拉多数的最终上界（Gaiser–Zavhorodko 开放问题 5.1）",
+          "value": "加法方程有两个加数时，该上界将充分大长度的原上界从倒数项数的四倍降为三倍。表 4 中长度为五时的最小强制端点为二十，超过十五，说明充分大条件有实质作用。"
         }
       },
       "source": {
@@ -29,11 +29,11 @@
           "Collier Gaiser",
           "Mykyta Zavhorodko"
         ],
-        "locator": "arXiv:2612.02949v1. Section 5, PDF p. 16, Open Problem 5.1, specialized to $k=2$. 第 5 节，PDF 第 16 页，开放问题 5.1 的 $k=2$ 情形。",
+        "locator": "arXiv preprint 2612.02949 version one, Section 5, PDF page 16, Open Problem 5.1. This entry is its two-summand case. 预印本第一版第 5 节，PDF 第 16 页，开放问题 5.1。本题是其中的双加数特例。",
         "path": "README.md",
-        "prior_credit": "Gaiser and Zavhorodko establish existence in Theorem 2.6 and the eventual upper bound $4\\ell$ for $k=2$ in Corollary 4.3. TrureTuring proves the $k=2$ assertion with cutoff 98 in GaiserZavhorodko.result at commit 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
-        "revision": "ee96f3ab5c016320c73289408ca04e75724547fe",
-        "sha256": "b4e8087b33683b082083bf01d21aaf17704494721c57a36e0eae551e594607d2"
+        "prior_credit": "Gaiser and Zavhorodko prove existence of the least forcing endpoint in Theorem 2.6 and give an eventual upper bound of four times the number of unit fractions for two additive summands in Corollary 4.3. Trureturing proves the two-summand bound of three times that length for every length at least ninety-eight.",
+        "revision": "83d1384aaf738743f505d0852439318327a6c83f",
+        "sha256": "4e4216bc4d5a635b864f5c94d1f528b1bf00fcd7cfa31dac1a85116a186a6050"
       },
       "state": "preparing",
       "target_digest": "d9285901a1659a340ea88fed7962a69d8bdb2ff0d811b457394cf051b563ce7c"
