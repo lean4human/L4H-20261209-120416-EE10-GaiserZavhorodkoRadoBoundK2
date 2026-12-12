@@ -24,6 +24,30 @@
           "value": "原问对每个至少为二的固定加数个数提出同一形式的线性上界，其系数是加数个数加一。表 4 中双加数、五个倒数项时的值为二十，超过该长度的拟议上界十五。"
         }
       },
+      "review": {
+        "boundary_cases": "The threshold and both interval endpoints are inclusive. Repeated entries are permitted and the right-hand entries carry the required colour.",
+        "correspondence": {
+          "conclusion": "At the specified positive endpoint, each red-blue colouring has a red additive solution or a blue unit-fraction solution.",
+          "correspondence": "Monotonic forcing in the endpoint and minimality of the Rado number identify the bound with the interval property.",
+          "definitions": "The least positive forcing endpoint refers to red additive solutions or blue unit-fraction solutions on the initial interval.",
+          "hypotheses": "The additive arity is at least two, the cutoff depends at most on that arity, and the reciprocal length is at least the cutoff.",
+          "reviewer": "site-review-EkZ8hiBOuAKANI2r06F-WqTBaXryNE0HhDnpiIC47Is",
+          "scope": "The target covers Open Problem 5.1 in full. The two-addend declaration applies to one case. Page sixteen separately poses the exact-value question as Open Problem 5.2.",
+          "source_statement": "Open Problem 5.1 on page sixteen of the original preprint asks for the eventual linear bound for each fixed positive additive arity other than one."
+        },
+        "dependencies": "The equivalence uses the source definitions, existence from Theorem 2.6 and monotonicity of forcing as the endpoint grows.",
+        "domains": "Every interval entry is a positive integer. The two equation arities are at least two, and the reciprocal equality is rational.",
+        "evidence": {
+          "audit_sha256": "7da4fff7d34e013671efb6543a2f6cb40f15dd6a326354ce69dec9021cef0da2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "82f3086823e7478a0f3fc1424c68af8adab3abdc376e6c4d3b98b319cd0813b8"
+        },
+        "nonvacuity": "For every allowed arity and finite cutoff there are eligible lengths. Every interval colouring extends to a total Boolean function.",
+        "preparer": "site-publication-4e3fecbf35a0a13ad3268a56a740a2056055e802",
+        "reviewer": "site-review-EkZ8hiBOuAKANI2r06F-WqTBaXryNE0HhDnpiIC47Is",
+        "source_sha256": "35bb1825dc1e82ed6d2107f58bd7ffe21d28a6b294f19475441e9fb1c880cccb",
+        "target_digest": "3ef7ecb4d2295137a3ebf61aa662dc62629f2d37247c0bd3445f23487ffdcde3"
+      },
       "source": {
         "authors": [
           "Collier Gaiser",
@@ -35,7 +59,7 @@
         "revision": "4e3fecbf35a0a13ad3268a56a740a2056055e802",
         "sha256": "35bb1825dc1e82ed6d2107f58bd7ffe21d28a6b294f19475441e9fb1c880cccb"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3ef7ecb4d2295137a3ebf61aa662dc62629f2d37247c0bd3445f23487ffdcde3"
     }
   }
